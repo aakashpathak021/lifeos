@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-canvas: #f3f6fb;
+  --bg-elevated: rgba(255, 255, 255, 0.84);
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-subtle: rgba(226, 232, 240, 0.65);
+  --border-subtle: rgba(148, 163, 184, 0.28);
+  --border-strong: rgba(14, 165, 233, 0.35);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #0284c7;
+  --accent-secondary: #6366f1;
+  --accent-glow: rgba(14, 165, 233, 0.16);
+  --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --bg-canvas: #070b14;
+  --bg-elevated: rgba(15, 23, 42, 0.72);
+  --bg-surface: rgba(17, 25, 46, 0.86);
+  --bg-subtle: rgba(30, 41, 59, 0.6);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-glow: rgba(56, 189, 248, 0.18);
+  --card-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.78),
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle futuristic depth backdrop */
+.lifeos-backdrop {
+  background-image:
+    radial-gradient(circle at 12% 10%, var(--accent-glow), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 40%);
+}
+
+/* Depth-based glassmorphism card */
+.lifeos-glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.lifeos-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+/* Accessible focus outline */
+.lifeos-focus:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Respect both OS reduced-motion and user in-app preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
